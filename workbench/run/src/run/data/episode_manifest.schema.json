@@ -1,0 +1,379 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workbench.example/episode-manifest.schema.json",
+  "title": "Episode manifest (07 \u00a72)",
+  "description": "The one file a run compiles from. Every input is pinned by version or hash.",
+  "type": "object",
+  "properties": {
+    "episode_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "purpose": {
+      "enum": [
+        "benchmark",
+        "rl"
+      ],
+      "description": "the same run either way"
+    },
+    "environment_image": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._/:-]*@sha256:[0-9a-f]{64}$",
+      "description": "pinned by digest, never by tag"
+    },
+    "servers": {
+      "enum": [
+        "officeenv1",
+        "full"
+      ],
+      "default": "full",
+      "description": "officeenv1: the office environment's five servers only (Phase 1, R8-1); full: the six of 05 \u00a72. Phase 2 runs full without the adjuster (R9-1)"
+    },
+    "case": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "filesystem_tar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "apps_data_tar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coordinator_tar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "answer_bundle": {
+          "type": "string",
+          "minLength": 1,
+          "description": "never mounted; read by evaluation only (08)"
+        },
+        "drop": {
+          "type": "object",
+          "properties": {
+            "hash": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "hash"
+          ],
+          "additionalProperties": false
+        },
+        "compile": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "seed": {
+              "type": "integer"
+            },
+            "mapping_table": {
+              "type": "string",
+              "minLength": 1
+            },
+            "config": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "version",
+            "seed",
+            "mapping_table",
+            "config"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "filesystem_tar",
+        "apps_data_tar",
+        "drop",
+        "compile"
+      ],
+      "additionalProperties": false
+    },
+    "guidance": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "files": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        }
+      },
+      "required": [
+        "version",
+        "files"
+      ],
+      "additionalProperties": false
+    },
+    "specs": {
+      "type": "object",
+      "properties": {
+        "world": {
+          "type": "string",
+          "minLength": 1
+        },
+        "review_app": {
+          "type": "string",
+          "minLength": 1
+        },
+        "harness": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adjuster": {
+          "type": "string",
+          "minLength": 1
+        },
+        "runtime": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evaluation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "world",
+        "review_app",
+        "harness",
+        "adjuster",
+        "runtime",
+        "evaluation"
+      ],
+      "additionalProperties": false,
+      "description": "internal runs only; left out of published templates (09 \u00a75.8)"
+    },
+    "review_app": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "version",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "agent": {
+      "type": "object",
+      "properties": {
+        "harness": {
+          "enum": [
+            "react_toolbelt_agent"
+          ],
+          "description": "the one harness (05 \u00a71); others carry web tools"
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "toolbelt": {
+          "type": "boolean"
+        },
+        "initial_message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "guidance_mode": {
+          "enum": [
+            "file",
+            "discover",
+            "prompt"
+          ],
+          "description": "05 \u00a73"
+        },
+        "model_args": {
+          "type": "object",
+          "description": "passed to the model call; no provider-side tools, so no web search (05 \u00a71)",
+          "properties": {
+            "reasoning_effort": {
+              "enum": [
+                "minimal",
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "max_tokens": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_completion_tokens": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "temperature": {
+              "type": "number",
+              "minimum": 0
+            },
+            "top_p": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "scratchpad": {
+          "type": "boolean",
+          "description": "react_toolbelt_agent's append-only scratchpad (scratchpad_write, scratchpad_read); set explicitly so runs compare (R8-4)"
+        },
+        "context_window_tokens": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "the model's context window, pinned; the run never lets the runner guess one (R8-5)"
+        }
+      },
+      "required": [
+        "harness",
+        "model",
+        "toolbelt",
+        "initial_message",
+        "guidance_mode",
+        "scratchpad",
+        "context_window_tokens"
+      ],
+      "additionalProperties": false
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "max_steps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "wall_clock_sec": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "set in Phase 4 (05 \u00a74); a run refuses null"
+        },
+        "tool_call_timeout_sec": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "max_steps",
+        "wall_clock_sec",
+        "tool_call_timeout_sec"
+      ],
+      "additionalProperties": false
+    },
+    "adjuster": {
+      "type": "object",
+      "properties": {
+        "extractor_version": {
+          "type": "string",
+          "pattern": "^x1-[0-9a-f]{12}$"
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "not": {
+            "enum": [
+              "none"
+            ]
+          }
+        },
+        "latency_after_tool_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "poll_interval_sec": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "extractor_version",
+        "model",
+        "latency_after_tool_calls",
+        "poll_interval_sec"
+      ],
+      "additionalProperties": false
+    },
+    "graded_delivery": {
+      "enum": [
+        "last",
+        "first"
+      ]
+    },
+    "grading": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "description": "08 fills the rest"
+    }
+  },
+  "required": [
+    "episode_id",
+    "purpose",
+    "environment_image",
+    "case",
+    "guidance",
+    "agent",
+    "budget",
+    "graded_delivery",
+    "grading"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "description": "a full run needs the review app; the adjuster, the coordinator tar and the answer bundle are optional until Phase 3 (R8-1, R9-1)",
+      "if": {
+        "not": {
+          "properties": {
+            "servers": {
+              "const": "officeenv1"
+            }
+          },
+          "required": [
+            "servers"
+          ]
+        }
+      },
+      "then": {
+        "required": [
+          "review_app"
+        ]
+      }
+    }
+  ]
+}

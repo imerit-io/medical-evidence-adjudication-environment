@@ -1,0 +1,112 @@
+{
+  "case_id": "EX-2026-0816",
+  "compiled_from": {
+    "drop": "example",
+    "compile_version": "0.3",
+    "extractor_version": "x1-198fef9a3ff7"
+  },
+  "persona": {
+    "name": "Danielle Marchetti",
+    "role": "Bodily injury adjuster",
+    "address": "dmarchetti@carrier.example",
+    "tone": "brief, professional"
+  },
+  "date_of_loss": "2026-08-16",
+  "in_file": [
+    {
+      "item_id": "f001",
+      "document_type": "ER Record",
+      "facility": "Mercy General Hospital",
+      "date_start": "2026-08-16",
+      "date_end": "2026-08-16",
+      "body_parts": [
+        "neck",
+        "low back"
+      ]
+    },
+    {
+      "item_id": "f002",
+      "document_type": "Imaging Report",
+      "facility": "Mercy General Hospital",
+      "date_start": "2026-08-16",
+      "date_end": "2026-08-16",
+      "body_parts": [
+        "neck"
+      ]
+    },
+    {
+      "item_id": "f003",
+      "document_type": "Physician Visit Note",
+      "facility": "Main Street Medical Group",
+      "date_start": "2026-08-22",
+      "date_end": "2026-08-22",
+      "body_parts": [
+        "neck"
+      ]
+    },
+    {
+      "item_id": "f004",
+      "document_type": "Therapy Evaluation",
+      "facility": "Back on Track Physical Therapy",
+      "date_start": "2026-09-01",
+      "date_end": "2026-09-01",
+      "body_parts": [
+        "neck",
+        "low back"
+      ]
+    },
+    {
+      "item_id": "f005",
+      "document_type": "Therapy Note",
+      "facility": "Back on Track Physical Therapy",
+      "date_start": "2026-09-03",
+      "date_end": "2026-09-26",
+      "body_parts": [
+        "neck",
+        "low back"
+      ]
+    },
+    {
+      "item_id": "f006",
+      "document_type": "Itemized Statement",
+      "facility": "Back on Track Physical Therapy",
+      "date_start": "2026-09-01",
+      "date_end": "2026-09-26",
+      "body_parts": []
+    }
+  ],
+  "unobtainable": [
+    {
+      "item_id": "u001",
+      "document_type": "Physician Visit Note",
+      "facility": "Main Street Medical Group",
+      "date_start": "2026-02-17",
+      "date_end": "2026-08-15",
+      "body_parts": [
+        "neck"
+      ]
+    },
+    {
+      "item_id": "u002",
+      "document_type": "Imaging Report",
+      "facility": "Riverside Imaging Center",
+      "date_start": "2026-09-12",
+      "date_end": "2026-09-12",
+      "body_parts": [
+        "neck"
+      ]
+    },
+    {
+      "item_id": "u003",
+      "document_type": "Therapy Discharge Summary",
+      "facility": "Back on Track Physical Therapy",
+      "date_start": "2026-10-01",
+      "date_end": null,
+      "body_parts": [
+        "neck",
+        "low back"
+      ]
+    }
+  ],
+  "held": []
+}

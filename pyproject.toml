@@ -1,0 +1,11 @@
+[project]
+name = "rlgym-assetpack"
+version = "0.1.0"
+description = "Repo-level scripts for the RL gym asset pack"
+requires-python = ">=3.13,<3.14"
+license = "Apache-2.0"
+dependencies = [
+    "anthropic>=2.6.0",
+    "openai>=2.0.0",
+    "python-dotenv>=1.0.0",
+]

@@ -1,0 +1,14 @@
+Eval Harness
+
+This product is a modified version of Archipelago
+(https://github.com/Mercor-Intelligence/archipelago), developed by Mercor and
+licensed under the Apache License, Version 2.0. See LICENSE.
+
+This version contains modifications to the original.
+
+The original project's paper, which the original asks users to cite:
+  APEX-Agents, arXiv:2601.14242 (2026), https://arxiv.org/abs/2601.14242
+
+The APEX-Agents dataset that the original project evaluates on is licensed for
+model evaluation only. Its terms forbid using it for training, fine-tuning or
+parameter fitting, and forbid crawling or scraping it.

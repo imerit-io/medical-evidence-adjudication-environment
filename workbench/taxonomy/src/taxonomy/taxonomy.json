@@ -1,0 +1,1211 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "reference/Record_Types_and_Abbreviations.md": "sha256:f7d5eb57a0b2ac170d71558afaef9aedace2d5a86fc87ae9d70b116dfa3f03fb",
+    "guidance/Claim_Summary_Schema.md": "sha256:89e9fe708143fe7937d9e2cdcc28e0b37b3699f5cebd020b19cadedaa171978a",
+    "guidance/Reviewer_Role_and_Guidance_Overview.md": "sha256:9a08e7fac7b8f3557fadecdff627487b7d8643ce7ffbaea4c8ad10fe776cf92f",
+    "guidance/Medical_Record_Review_PP_Generic_v0_2_comments_addressed.md": "sha256:69c186e62adb6af50a5d4cb4dfc14530878d5c8b813c78d85e2900fbecc8744f",
+    "guidance/PP_Supplement_Intake_and_Claim_Documents.md": "sha256:2be914095991a7b9bc8d35b04256764fc761280dd83dbc860b2d8badf90d8195"
+  },
+  "kinds": [
+    {
+      "id": "medical_record",
+      "label": "Medical record"
+    },
+    {
+      "id": "bill",
+      "label": "Bill"
+    },
+    {
+      "id": "claim_document",
+      "label": "Claim document"
+    },
+    {
+      "id": "administrative",
+      "label": "Administrative"
+    }
+  ],
+  "document_types": [
+    {
+      "name": "EMS Report",
+      "kind": "medical_record",
+      "pp_record_type": "Ambulance Records",
+      "also_called": "ambulance patient care report, PCR, run sheet"
+    },
+    {
+      "name": "ER Record",
+      "kind": "medical_record",
+      "pp_record_type": "Emergency / Urgent Care Records",
+      "also_called": "emergency department record, triage note, ER physician note, nursing flowsheet, physician orders, medication administration record (MAR), face sheet, ER discharge instructions"
+    },
+    {
+      "name": "Urgent Care Record",
+      "kind": "medical_record",
+      "pp_record_type": "Emergency / Urgent Care Records",
+      "also_called": "walk-in clinic visit"
+    },
+    {
+      "name": "Hospital Record",
+      "kind": "medical_record",
+      "pp_record_type": "Hospitalization Records / Facility Care",
+      "also_called": "admission history and physical, progress notes, hospital discharge summary"
+    },
+    {
+      "name": "Rehabilitation Facility Record",
+      "kind": "medical_record",
+      "pp_record_type": "Hospitalization Records / Facility Care",
+      "also_called": "inpatient rehabilitation, skilled nursing facility"
+    },
+    {
+      "name": "Operative Report",
+      "kind": "medical_record",
+      "pp_record_type": "Operative and Procedure Reports",
+      "also_called": "op note, surgery note"
+    },
+    {
+      "name": "Procedure Note",
+      "kind": "medical_record",
+      "pp_record_type": "Operative and Procedure Reports",
+      "also_called": "injection note, procedure report"
+    },
+    {
+      "name": "Physician Visit Note",
+      "kind": "medical_record",
+      "pp_record_type": "Outpatient Office / Physician Visit",
+      "also_called": "PCP visit, office visit, follow-up visit, clinic note"
+    },
+    {
+      "name": "Specialist Consultation",
+      "kind": "medical_record",
+      "pp_record_type": "Consultation Records",
+      "also_called": "consult note, specialist visit (orthopedics, neurology, hand surgery, obstetrics …)"
+    },
+    {
+      "name": "IME Report",
+      "kind": "medical_record",
+      "pp_record_type": "Consultation Records",
+      "also_called": "independent medical examination"
+    },
+    {
+      "name": "Therapy Evaluation",
+      "kind": "medical_record",
+      "pp_record_type": "Therapy Records",
+      "also_called": "PT, OT or speech initial evaluation, re-evaluation"
+    },
+    {
+      "name": "Therapy Note",
+      "kind": "medical_record",
+      "pp_record_type": "Therapy Records",
+      "also_called": "PT progress note, daily note, treatment flowsheet"
+    },
+    {
+      "name": "Therapy Discharge Summary",
+      "kind": "medical_record",
+      "pp_record_type": "Therapy Records",
+      "also_called": "PT discharge"
+    },
+    {
+      "name": "Chiropractic Note",
+      "kind": "medical_record",
+      "pp_record_type": "Chiropractic Care",
+      "also_called": "chiropractic progress note, daily treatment log"
+    },
+    {
+      "name": "Imaging Report",
+      "kind": "medical_record",
+      "pp_record_type": "Diagnostic Records",
+      "also_called": "X-ray, CT, MRI or ultrasound report"
+    },
+    {
+      "name": "Laboratory Report",
+      "kind": "medical_record",
+      "pp_record_type": "Diagnostic Records",
+      "also_called": "lab results, toxicology, pathology"
+    },
+    {
+      "name": "Electrodiagnostic Report",
+      "kind": "medical_record",
+      "pp_record_type": "Diagnostic Records",
+      "also_called": "NCS, EMG"
+    },
+    {
+      "name": "Autopsy Report",
+      "kind": "medical_record",
+      "pp_record_type": "Diagnostic Records",
+      "also_called": "medical examiner's report"
+    },
+    {
+      "name": "Pharmacy Record",
+      "kind": "medical_record",
+      "pp_record_type": "— (tag as Medications)",
+      "also_called": "prescription record, pharmacy printout, medication history"
+    },
+    {
+      "name": "Patient Intake Form",
+      "kind": "medical_record",
+      "pp_record_type": "the record type of the provider it was given to",
+      "also_called": "intake questionnaire, patient history form"
+    },
+    {
+      "name": "Other Medical Note",
+      "kind": "medical_record",
+      "pp_record_type": "the closest record type",
+      "also_called": "telephone note, miscellaneous note, letter from a provider"
+    },
+    {
+      "name": "HCFA-1500",
+      "kind": "bill",
+      "also_called": "CMS-1500, professional claim form"
+    },
+    {
+      "name": "UB-04",
+      "kind": "bill",
+      "also_called": "CMS-1450, facility claim form"
+    },
+    {
+      "name": "Itemized Statement",
+      "kind": "bill",
+      "also_called": "statement of account, invoice, superbill, ledger"
+    },
+    {
+      "name": "Explanation of Benefits",
+      "kind": "bill",
+      "also_called": "EOB, remittance advice"
+    },
+    {
+      "name": "Other Bill",
+      "kind": "bill",
+      "also_called": "any other charge, payment or adjustment record"
+    },
+    {
+      "name": "Police Report",
+      "kind": "claim_document",
+      "also_called": "accident report, crash report"
+    },
+    {
+      "name": "Witness Statement",
+      "kind": "claim_document",
+      "also_called": "written witness account"
+    },
+    {
+      "name": "Recorded Statement",
+      "kind": "claim_document",
+      "also_called": "statement transcript"
+    },
+    {
+      "name": "Policy Declarations",
+      "kind": "claim_document",
+      "also_called": "declarations page, coverage verification"
+    },
+    {
+      "name": "Coverage Letter",
+      "kind": "claim_document",
+      "also_called": "acknowledgment letter, reservation of rights, denial letter"
+    },
+    {
+      "name": "Vehicle Damage Appraisal",
+      "kind": "claim_document",
+      "also_called": "damage estimate, vehicle photos"
+    },
+    {
+      "name": "Liability Evaluation",
+      "kind": "claim_document",
+      "also_called": "fault evaluation"
+    },
+    {
+      "name": "Prior Claims Report",
+      "kind": "claim_document",
+      "also_called": "claims index search"
+    },
+    {
+      "name": "Letter of Representation",
+      "kind": "claim_document",
+      "also_called": "attorney representation letter"
+    },
+    {
+      "name": "Demand Letter",
+      "kind": "claim_document",
+      "also_called": "settlement demand"
+    },
+    {
+      "name": "Request for Information",
+      "kind": "claim_document",
+      "also_called": "RFI"
+    },
+    {
+      "name": "Settlement Correspondence",
+      "kind": "claim_document",
+      "also_called": "offer, counteroffer, release"
+    },
+    {
+      "name": "Employer Wage Statement",
+      "kind": "claim_document",
+      "also_called": "wage and salary verification, lost wage form"
+    },
+    {
+      "name": "Claim Notes",
+      "kind": "claim_document",
+      "also_called": "adjuster notes, adjudicator notes, file notes"
+    },
+    {
+      "name": "Other Claim Correspondence",
+      "kind": "claim_document",
+      "also_called": null
+    },
+    {
+      "name": "Fax Cover Sheet",
+      "kind": "administrative",
+      "also_called": "transmittal sheet"
+    },
+    {
+      "name": "Privacy Notice",
+      "kind": "administrative",
+      "also_called": "HIPAA notice or acknowledgment"
+    },
+    {
+      "name": "Consent Form",
+      "kind": "administrative",
+      "also_called": "consent to treat, authorization form"
+    },
+    {
+      "name": "Unrelated Correspondence",
+      "kind": "administrative",
+      "also_called": "mail about another matter"
+    },
+    {
+      "name": "Other Administrative",
+      "kind": "administrative",
+      "also_called": null
+    }
+  ],
+  "tag_types": [
+    {
+      "name": "Subjective Complaints",
+      "detail": null,
+      "group": "clinical",
+      "subtypes": [
+        {
+          "name": "Chief complaint or reason for visit",
+          "detail": null
+        },
+        {
+          "name": "Pain description",
+          "detail": "location, level, quality"
+        },
+        {
+          "name": "Onset and timing",
+          "detail": null
+        },
+        {
+          "name": "Functional limits reported by the patient",
+          "detail": null
+        }
+      ],
+      "anchored": true,
+      "allowed_kinds": [
+        "medical_record"
+      ],
+      "date_required": false,
+      "fields": []
+    },
+    {
+      "name": "Objective Findings",
+      "detail": null,
+      "group": "clinical",
+      "subtypes": [
+        {
+          "name": "Vital signs",
+          "detail": "when relevant"
+        },
+        {
+          "name": "Physical examination",
+          "detail": null
+        },
+        {
+          "name": "Range of motion and strength",
+          "detail": null
+        },
+        {
+          "name": "Neurological findings",
+          "detail": null
+        },
+        {
+          "name": "Wound or scar description",
+          "detail": null
+        }
+      ],
+      "anchored": true,
+      "allowed_kinds": [
+        "medical_record"
+      ],
+      "date_required": false,
+      "fields": []
+    },
+    {
+      "name": "Diagnostic Test",
+      "detail": "including radiology and labs",
+      "group": "clinical",
+      "subtypes": [
+        {
+          "name": "Imaging",
+          "detail": "X-ray, CT, MRI, ultrasound"
+        },
+        {
+          "name": "Laboratory",
+          "detail": null
+        },
+        {
+          "name": "Electrodiagnostic",
+          "detail": null
+        },
+        {
+          "name": "Other",
+          "detail": null
+        }
+      ],
+      "anchored": true,
+      "allowed_kinds": [
+        "medical_record"
+      ],
+      "date_required": false,
+      "fields": []
+    },
+    {
+      "name": "Clinical Assessment",
+      "detail": null,
+      "group": "clinical",
+      "subtypes": [
+        {
+          "name": "Provider impression",
+          "detail": null
+        },
+        {
+          "name": "Opinion on cause or relatedness",
+          "detail": null
+        },
+        {
+          "name": "Prognosis and recovery",
+          "detail": "including maximum medical improvement"
+        },
+        {
+          "name": "Work status and disability",
+          "detail": null
+        },
+        {
+          "name": "Impairment rating",
+          "detail": null
+        }
+      ],
+      "anchored": true,
+      "allowed_kinds": [
+        "medical_record"
+      ],
+      "date_required": false,
+      "fields": [
+        {
+          "name": "duration",
+          "type": "enum",
+          "required": true,
+          "subtypes": [
+            "Work status and disability"
+          ],
+          "set_by": "agent",
+          "values": [
+            "temporary",
+            "permanent"
+          ]
+        },
+        {
+          "name": "extent",
+          "type": "enum",
+          "required": true,
+          "subtypes": [
+            "Work status and disability"
+          ],
+          "set_by": "agent",
+          "values": [
+            "partial",
+            "total"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Diagnosis",
+      "detail": null,
+      "group": "clinical",
+      "subtypes": [
+        {
+          "name": "Primary diagnosis",
+          "detail": null
+        },
+        {
+          "name": "Secondary diagnoses",
+          "detail": null
+        }
+      ],
+      "anchored": true,
+      "allowed_kinds": [
+        "medical_record"
+      ],
+      "date_required": false,
+      "fields": [
+        {
+          "name": "icd10",
+          "type": "string[]",
+          "required": false,
+          "subtypes": null,
+          "set_by": "agent"
+        }
+      ]
+    },
+    {
+      "name": "Plan",
+      "detail": null,
+      "group": "clinical",
+      "subtypes": [
+        {
+          "name": "Treatment ordered or provided",
+          "detail": null
+        },
+        {
+          "name": "Referral",
+          "detail": null
+        },
+        {
+          "name": "Future care recommendation",
+          "detail": null
+        },
+        {
+          "name": "Restrictions and follow-up",
+          "detail": null
+        },
+        {
+          "name": "Equipment and services",
+          "detail": null
+        }
+      ],
+      "anchored": true,
+      "allowed_kinds": [
+        "medical_record"
+      ],
+      "date_required": false,
+      "fields": []
+    },
+    {
+      "name": "Procedures",
+      "detail": null,
+      "group": "clinical",
+      "subtypes": [
+        {
+          "name": "Operative procedure",
+          "detail": "surgery, including arthroscopy"
+        },
+        {
+          "name": "Interventional or injection procedure",
+          "detail": null
+        },
+        {
+          "name": "Minor or bedside procedure",
+          "detail": "for example wound repair, splinting, casting"
+        },
+        {
+          "name": "Findings, outcome and complications",
+          "detail": null
+        },
+        {
+          "name": "Procedure recommended, scheduled or declined",
+          "detail": null
+        }
+      ],
+      "anchored": true,
+      "allowed_kinds": [
+        "medical_record"
+      ],
+      "date_required": false,
+      "fields": [
+        {
+          "name": "date_performed",
+          "type": "date",
+          "required": {
+            "except_subtypes": [
+              "Procedure recommended, scheduled or declined"
+            ]
+          },
+          "subtypes": null,
+          "set_by": "agent"
+        },
+        {
+          "name": "body_area",
+          "type": "string",
+          "required": true,
+          "subtypes": null,
+          "set_by": "agent"
+        },
+        {
+          "name": "side",
+          "type": "enum",
+          "required": true,
+          "subtypes": null,
+          "set_by": "agent",
+          "values": [
+            "left",
+            "right",
+            "bilateral",
+            "not_applicable"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Demographics",
+      "detail": null,
+      "group": "clinical",
+      "subtypes": [
+        {
+          "name": "Age and date of birth",
+          "detail": null
+        },
+        {
+          "name": "Occupation",
+          "detail": null
+        },
+        {
+          "name": "Height and weight",
+          "detail": null
+        },
+        {
+          "name": "Hand dominance",
+          "detail": null
+        }
+      ],
+      "anchored": true,
+      "allowed_kinds": [
+        "medical_record"
+      ],
+      "date_required": false,
+      "fields": []
+    },
+    {
+      "name": "Past Medical or Surgical History",
+      "detail": null,
+      "group": "clinical",
+      "subtypes": [
+        {
+          "name": "Prior condition",
+          "detail": null
+        },
+        {
+          "name": "Prior injury",
+          "detail": null
+        },
+        {
+          "name": "Prior surgery",
+          "detail": null
+        },
+        {
+          "name": "Prior claim or accident",
+          "detail": null
+        },
+        {
+          "name": "Family history",
+          "detail": "when relevant"
+        }
+      ],
+      "anchored": true,
+      "allowed_kinds": [
+        "medical_record"
+      ],
+      "date_required": false,
+      "fields": []
+    },
+    {
+      "name": "Social History",
+      "detail": null,
+      "group": "clinical",
+      "subtypes": [
+        {
+          "name": "Alcohol",
+          "detail": null
+        },
+        {
+          "name": "Tobacco or nicotine",
+          "detail": null
+        },
+        {
+          "name": "Drug use",
+          "detail": "including misuse of prescription medication"
+        },
+        {
+          "name": "Activities and lifestyle",
+          "detail": null
+        }
+      ],
+      "anchored": true,
+      "allowed_kinds": [
+        "medical_record"
+      ],
+      "date_required": false,
+      "fields": []
+    },
+    {
+      "name": "Medications",
+      "detail": null,
+      "group": "clinical",
+      "subtypes": [
+        {
+          "name": "Before the incident",
+          "detail": null
+        },
+        {
+          "name": "After the incident",
+          "detail": null
+        }
+      ],
+      "anchored": true,
+      "allowed_kinds": [
+        "medical_record"
+      ],
+      "date_required": false,
+      "fields": []
+    },
+    {
+      "name": "Incident Details",
+      "detail": null,
+      "group": "case",
+      "subtypes": [
+        {
+          "name": "Type of incident",
+          "detail": null
+        },
+        {
+          "name": "Mechanism and impact",
+          "detail": null
+        },
+        {
+          "name": "Protective equipment or restraint",
+          "detail": null
+        },
+        {
+          "name": "Consciousness status",
+          "detail": null
+        },
+        {
+          "name": "Immediate symptoms",
+          "detail": null
+        }
+      ],
+      "anchored": true,
+      "allowed_kinds": [
+        "medical_record",
+        "claim_document"
+      ],
+      "date_required": false,
+      "fields": []
+    },
+    {
+      "name": "Claimed Injury",
+      "detail": null,
+      "group": "case",
+      "subtypes": [
+        {
+          "name": "Body area and side",
+          "detail": null
+        },
+        {
+          "name": "Form of the complaint",
+          "detail": null
+        }
+      ],
+      "anchored": true,
+      "allowed_kinds": [
+        "medical_record"
+      ],
+      "date_required": false,
+      "fields": []
+    },
+    {
+      "name": "Work Impact",
+      "detail": null,
+      "group": "case",
+      "subtypes": [
+        {
+          "name": "Time off work",
+          "detail": null
+        },
+        {
+          "name": "Restrictions and duty status",
+          "detail": null
+        },
+        {
+          "name": "Job loss or earnings change",
+          "detail": null
+        }
+      ],
+      "anchored": true,
+      "allowed_kinds": [
+        "medical_record",
+        "claim_document"
+      ],
+      "date_required": false,
+      "fields": [
+        {
+          "name": "start_date",
+          "type": "date",
+          "required": false,
+          "subtypes": null,
+          "set_by": "agent"
+        },
+        {
+          "name": "end_date",
+          "type": "date",
+          "required": false,
+          "subtypes": null,
+          "set_by": "agent"
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "required": false,
+          "subtypes": null,
+          "set_by": "agent",
+          "values": [
+            "off_work",
+            "restricted",
+            "full_duty"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Billing Line",
+      "detail": null,
+      "group": "case",
+      "subtypes": [
+        {
+          "name": "Charge entry",
+          "detail": null
+        },
+        {
+          "name": "Adjustment or payment",
+          "detail": null
+        },
+        {
+          "name": "Total bill adjustment",
+          "detail": null
+        }
+      ],
+      "anchored": true,
+      "allowed_kinds": [
+        "bill"
+      ],
+      "date_required": false,
+      "fields": [
+        {
+          "name": "service_date",
+          "type": "date",
+          "required": true,
+          "subtypes": null,
+          "set_by": "agent"
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "required": {
+            "subtypes": [
+              "Charge entry"
+            ]
+          },
+          "subtypes": null,
+          "set_by": "agent"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "subtypes": null,
+          "set_by": "agent"
+        },
+        {
+          "name": "charge",
+          "type": "number",
+          "required": {
+            "subtypes": [
+              "Charge entry"
+            ]
+          },
+          "subtypes": null,
+          "set_by": "agent"
+        },
+        {
+          "name": "payment",
+          "type": "number",
+          "required": false,
+          "subtypes": null,
+          "set_by": "agent"
+        },
+        {
+          "name": "adjustment",
+          "type": "number",
+          "required": false,
+          "subtypes": null,
+          "set_by": "agent"
+        },
+        {
+          "name": "balance",
+          "type": "number",
+          "required": false,
+          "subtypes": null,
+          "set_by": "agent"
+        },
+        {
+          "name": "payer",
+          "type": "string",
+          "required": false,
+          "subtypes": null,
+          "set_by": "agent"
+        }
+      ]
+    },
+    {
+      "name": "Record Gap",
+      "detail": null,
+      "group": "case",
+      "subtypes": [
+        {
+          "name": "Referenced record not in file",
+          "detail": null
+        },
+        {
+          "name": "Bill without a record",
+          "detail": null
+        },
+        {
+          "name": "Medication without a prescriber",
+          "detail": null
+        },
+        {
+          "name": "Incomplete record",
+          "detail": null
+        }
+      ],
+      "anchored": true,
+      "allowed_kinds": [
+        "medical_record",
+        "bill",
+        "claim_document",
+        "administrative"
+      ],
+      "date_required": true,
+      "fields": [
+        {
+          "name": "provider_or_facility",
+          "type": "string",
+          "required": true,
+          "subtypes": null,
+          "set_by": "agent"
+        },
+        {
+          "name": "record_type",
+          "type": "string",
+          "required": true,
+          "subtypes": null,
+          "set_by": "agent"
+        }
+      ]
+    },
+    {
+      "name": "Unrelated Care",
+      "detail": null,
+      "group": "case",
+      "subtypes": [
+        {
+          "name": "Treatment unrelated to the incident",
+          "detail": null
+        },
+        {
+          "name": "Charges for unrelated treatment",
+          "detail": null
+        }
+      ],
+      "anchored": true,
+      "allowed_kinds": [
+        "medical_record",
+        "bill"
+      ],
+      "date_required": false,
+      "fields": []
+    },
+    {
+      "name": "Other Event",
+      "detail": null,
+      "group": "case",
+      "subtypes": [
+        {
+          "name": "New accident or fall",
+          "detail": null
+        },
+        {
+          "name": "Event that aggravated a claimed injury",
+          "detail": null
+        },
+        {
+          "name": "Illness affecting recovery",
+          "detail": null
+        }
+      ],
+      "anchored": true,
+      "allowed_kinds": [
+        "medical_record",
+        "claim_document"
+      ],
+      "date_required": true,
+      "fields": []
+    },
+    {
+      "name": "Conflict Note",
+      "detail": null,
+      "group": "case",
+      "subtypes": [
+        {
+          "name": "Conflict between records",
+          "detail": null
+        },
+        {
+          "name": "Conflict between patient and provider statements",
+          "detail": null
+        }
+      ],
+      "anchored": true,
+      "allowed_kinds": [
+        "medical_record",
+        "bill",
+        "claim_document"
+      ],
+      "date_required": false,
+      "fields": [
+        {
+          "name": "pair_tag_id",
+          "type": "string",
+          "required": false,
+          "subtypes": null,
+          "set_by": "server"
+        },
+        {
+          "name": "what_differs",
+          "type": "string",
+          "required": false,
+          "subtypes": null,
+          "set_by": "server"
+        }
+      ]
+    },
+    {
+      "name": "Red Flag Note",
+      "detail": null,
+      "group": "case",
+      "subtypes": [],
+      "anchored": false,
+      "allowed_kinds": [],
+      "date_required": false,
+      "fields": [
+        {
+          "name": "indicator",
+          "type": "indicator",
+          "required": true,
+          "subtypes": null,
+          "set_by": "agent"
+        },
+        {
+          "name": "supporting_tag_ids",
+          "type": "string[]",
+          "required": true,
+          "subtypes": null,
+          "set_by": "agent",
+          "min_items": 1
+        },
+        {
+          "name": "innocent_explanation",
+          "type": "string",
+          "required": true,
+          "subtypes": null,
+          "set_by": "agent"
+        }
+      ]
+    },
+    {
+      "name": "Claim Fact",
+      "detail": null,
+      "group": "claim",
+      "subtypes": [
+        {
+          "name": "Coverage",
+          "detail": null
+        },
+        {
+          "name": "Liability",
+          "detail": null
+        },
+        {
+          "name": "Damages",
+          "detail": null
+        },
+        {
+          "name": "Demand",
+          "detail": null
+        },
+        {
+          "name": "Claim Event",
+          "detail": null
+        },
+        {
+          "name": "Adjuster Decision",
+          "detail": null
+        }
+      ],
+      "anchored": true,
+      "allowed_kinds": [
+        "claim_document",
+        "medical_record"
+      ],
+      "date_required": false,
+      "fields": [
+        {
+          "name": "amount",
+          "type": "number",
+          "required": false,
+          "subtypes": [
+            "Demand"
+          ],
+          "set_by": "agent"
+        },
+        {
+          "name": "response_deadline",
+          "type": "date",
+          "required": false,
+          "subtypes": [
+            "Demand"
+          ],
+          "set_by": "agent"
+        },
+        {
+          "name": "decided_by",
+          "type": "string",
+          "required": true,
+          "subtypes": [
+            "Adjuster Decision"
+          ],
+          "set_by": "agent"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "name": "Deadlines and Exposure",
+      "subsections": []
+    },
+    {
+      "name": "Setup",
+      "subsections": []
+    },
+    {
+      "name": "How the Incident Occurred",
+      "subsections": []
+    },
+    {
+      "name": "Coverage and Liability Assessment",
+      "subsections": [
+        "Coverage",
+        "Liability"
+      ]
+    },
+    {
+      "name": "Injury Information",
+      "subsections": []
+    },
+    {
+      "name": "Medical Treatment Details",
+      "subsections": [
+        "Treatment",
+        "Procedures",
+        "Diagnostic Testing",
+        "Medications",
+        "Billing"
+      ]
+    },
+    {
+      "name": "Damages",
+      "subsections": []
+    },
+    {
+      "name": "Prior Clinical Context",
+      "subsections": []
+    },
+    {
+      "name": "Other Claim Related Factors",
+      "subsections": []
+    },
+    {
+      "name": "Social History",
+      "subsections": []
+    },
+    {
+      "name": "Inconsistencies",
+      "subsections": []
+    },
+    {
+      "name": "Red Flags",
+      "subsections": []
+    },
+    {
+      "name": "Medical Record Completeness",
+      "subsections": []
+    },
+    {
+      "name": "Further Investigation Needed",
+      "subsections": []
+    },
+    {
+      "name": "Claim Chronology",
+      "subsections": []
+    }
+  ],
+  "indicators": [
+    {
+      "id": "inconsistent_accounts",
+      "label": "Inconsistent accounts"
+    },
+    {
+      "id": "treatment_out_of_proportion",
+      "label": "Treatment out of proportion"
+    },
+    {
+      "id": "delayed_onset",
+      "label": "Delayed onset"
+    },
+    {
+      "id": "prior_similar_condition",
+      "label": "Prior similar condition"
+    },
+    {
+      "id": "gaps_in_care",
+      "label": "Gaps in care"
+    },
+    {
+      "id": "billing_mismatches",
+      "label": "Billing mismatches"
+    },
+    {
+      "id": "behavior_concerns",
+      "label": "Behavior concerns"
+    }
+  ],
+  "delete_reasons": [
+    "duplicate",
+    "ruled_out",
+    "incorrect_capture",
+    "superseded_by_new_records",
+    "other"
+  ]
+}

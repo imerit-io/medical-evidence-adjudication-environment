@@ -1,0 +1,37 @@
+# Phase 2 toy episode, Opus 5.5, with the review app. make_case.py copies this beside
+# the tars and pins the image and the app; run it from there:
+#  run-episode OUT/episode.opus.full.yaml
+episode_id: toy-01-opus-full
+purpose: benchmark
+environment_image: workbench-env@sha256:0000000000000000000000000000000000000000000000000000000000000000
+servers: full                     # the five servers and the review app: 63 tools (05 §2)
+case:
+  id: TOY-2026-0001
+  filesystem_tar: filesystem.tar.gz
+  apps_data_tar: apps_data.tar.gz
+  drop: {hash: "sha256:0000000000000000000000000000000000000000000000000000000000000000"}   # toy: no drop
+  compile: {version: toy-01, seed: 0, mapping_table: "1", config: toy}
+guidance:
+  version: "1"
+  files:
+    Reviewer_Role_and_Guidance_Overview.md: "sha256:9a08e7fac7b8f3557fadecdff627487b7d8643ce7ffbaea4c8ad10fe776cf92f"
+    Medical_Record_Review_PP_Generic_v0_2_comments_addressed.md: "sha256:69c186e62adb6af50a5d4cb4dfc14530878d5c8b813c78d85e2900fbecc8744f"
+    PP_Supplement_Intake_and_Claim_Documents.md: "sha256:2be914095991a7b9bc8d35b04256764fc761280dd83dbc860b2d8badf90d8195"
+    Claim_Summary_Schema.md: "sha256:89e9fe708143fe7937d9e2cdcc28e0b37b3699f5cebd020b19cadedaa171978a"
+    Claims Policy Document Guidelines.md: "sha256:334d2cfbe21f198f0f2096ebd83cad05933c1694a989cca1538fe9661f3b8fa2"
+    Record_Types_and_Abbreviations.md: "sha256:f7d5eb57a0b2ac170d71558afaef9aedace2d5a86fc87ae9d70b116dfa3f03fb"
+review_app: {version: "REVIEW_APP_VERSION", sha256: REVIEW_APP_SHA256}   # make_case.py pins workbench/assessment
+specs: {world: "1.3", review_app: "1.4", harness: "1.3", adjuster: "1.3", runtime: "1.5", evaluation: "1.3"}
+agent:
+  harness: react_toolbelt_agent
+  model: litellm_proxy/anthropic.claude-opus-5-5.bedrock.us-cross-region
+  toolbelt: true
+  scratchpad: true                # on for every model (R8-4)
+  context_window_tokens: 200000   # conservative until the proxy's window is confirmed (R8-5)
+  model_args: {reasoning_effort: medium}
+  initial_message: "You have a new assignment in your inbox. Complete it."
+  guidance_mode: file
+budget: {max_steps: 300, wall_clock_sec: 3600, tool_call_timeout_sec: 180}   # toy budget, more steps for the app; not 05 §4's
+# No adjuster block: none until Phase 3 (R9-1); the coordinator polls the mail every 5 s.
+graded_delivery: last
+grading: {enabled: false}

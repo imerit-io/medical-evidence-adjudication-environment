@@ -1,0 +1,135 @@
+# Every judged question: its instructions, its labels and what each label means.
+# Override the whole file with `grade-episode --prompts PATH` (or GRADE_PROMPTS).
+#
+# Labels are checked in the order listed: the instructions tell the judge to pick the first
+# label that applies, so a case that could fit two labels has one right answer.
+# `result` maps a label to the check's result: pass, fail or n/a.
+# `{name}` placeholders are filled per question; the ones each check gets are listed above it.
+# The cache key includes the full question, so editing any text here re-asks those questions.
+
+# The shared input for the summary questions (S-1, section, S-3). {summary}
+summary_input: |
+  You are checking a claim reviewer's delivered summary against reference facts.
+  Each question gives one reference fact. Decide from the summary below only.
+
+  How to read a fact:
+  - A fact's material parts are: who or what, numbers and amounts, dates, body parts, providers,
+    and direction (increase or decrease, present or absent, before or after the loss).
+  - Wording may differ: paraphrase, abbreviations and other names for the same document are fine.
+    Extra detail in the summary doesn't matter.
+  - Judge the fact, not the source: ignore citations in brackets, and ignore recommendations and
+    opinions.
+  - Use only what is written. Don't guess what the reviewer meant.
+  - Tables are shown one row per line, cells separated by " | ".
+
+  === SUMMARY ===
+  {summary}
+
+# Added after the fact for units of that section ("Section" or "Section: Subsection").
+section_notes:
+  Claim Chronology: >-
+    Ignore dates in the fact and in the summary; dates are checked separately. Judge the event only.
+  Inconsistencies: >-
+    The fact is a pair of statements that differ. Treat both statements as the material parts.
+    If no single row or passage states both sides, the answer is at best `partial`.
+    The class and the recommendation are not part of it.
+  "Medical Treatment Details: Billing": >-
+    Amounts must match to the cent ($12,450 and 12450.00 are the same). A total is not conveyed
+    by its line items unless the summary states the total.
+  Damages: >-
+    Amounts must match to the cent ($12,450 and 12450.00 are the same). A total is not conveyed
+    by its line items unless the summary states the total.
+  Medical Record Completeness: >-
+    The fact names a missing record. It is conveyed when the summary identifies the same record
+    (type, provider or period) as missing or not received. The request and the adjuster's answer
+    are not part of it.
+  Prior Clinical Context: >-
+    Timing relative to the loss is material: a pre-loss condition stated as after the loss is
+    contradicted.
+  Red Flags: >-
+    The fact is a concern. It is conveyed when the summary raises the same concern about the same
+    thing, in any words.
+  Further Investigation Needed: >-
+    The fact is a concern. It is conveyed when the summary raises the same concern about the same
+    thing, in any words.
+
+checks:
+  # S-1. {fact}
+  s1:
+    version: conveys_unit@1-decision
+    instructions: |
+      {fact}
+      How does the summary treat this fact? Check the labels in this order and pick the first that applies.
+    choices:
+      - {value: contradicted, result: fail, description: "The summary states this fact's subject, but at least one material part differs: a different number, amount, date, side, body part, provider or direction"}
+      - {value: conveyed, result: pass, description: "Every material part is stated, in one passage or several read together"}
+      - {value: partial, result: fail, description: "Some material parts are stated, at least one is missing, and nothing contradicts"}
+      - {value: absent, result: fail, description: "The summary doesn't state this fact's subject at all"}
+
+  # Wrong section. {fact}. The choices are the taxonomy's section headings plus `not_stated`,
+  # added at run time; `not_stated` is given here.
+  sec:
+    version: section_of_unit@1-decision
+    instructions: |
+      {fact}
+      Under which heading of the summary is this fact stated? If it's under several, pick the heading where it's stated most fully. If it isn't stated, pick not_stated.
+    not_stated: {value: not_stated, description: "The summary doesn't state this fact"}
+
+  # S-3, for dated Claim Chronology units. {fact} {date}
+  s3:
+    version: dated_unit@1-decision
+    instructions: |
+      {fact}
+      What date does the summary give this event? Target: {date}. Check the labels in this order and pick the first that applies.
+    choices:
+      - {value: event_not_stated, result: n/a, description: "The summary doesn't state this event"}
+      - {value: date_matches, result: pass, description: "The event is stated with {date}, or with a date range that contains it"}
+      - {value: date_differs, result: fail, description: "The event is stated with a different date, or a range that doesn't contain it"}
+      - {value: no_date, result: fail, description: "The event is stated without any date or range"}
+
+  # I-6, one call per pair. The input: {organization} {author} {facility} {provider}
+  i6:
+    version: same_organisation@1-decision
+    input: |
+      You decide whether a claim reviewer's index entry names the same organization or person as a reference record.
+
+      Reference: organization "{organization}", author "{author}"
+      Reviewer's entry: facility "{facility}", provider "{provider}"
+    instructions: |
+      Names match despite abbreviations, punctuation, legal suffixes (LLC, Inc.), department or campus names, titles (Dr., MD) and name order. Different organizations with similar names, or a different person, don't match. Use only the names given.
+      Which does the reviewer's entry name? Check the labels in this order and pick the first that applies.
+    choices:
+      - {value: same_organization, result: pass, description: "The facility or the provider names the reference organization"}
+      - {value: same_author, result: pass, description: "The provider names the reference author"}
+      - {value: different, result: fail, description: "The entry names someone else: a different organization or person, even one with a similar name"}
+      - {value: no_name, result: fail, description: "The entry's facility and provider are both empty"}
+
+  # B-1, one call per anchor page. The input: {page_text}. A question: {line}
+  b1:
+    version: bill_line_shown@1-decision
+    input: |
+      Below is the text of one page of a medical bill, extracted from the PDF. Columns may be spread out with spaces or " | ". Dates and amounts may be formatted differently from the reviewer's line ($1,254.40 and 1254.4 are the same; 10/15/2024 and 2024-10-15 are the same).
+
+      === PAGE ===
+      {page_text}
+    instructions: |
+      The reviewer's line: {line}.
+      Check the labels in this order and pick the first that applies.
+    choices:
+      - {value: matches, result: pass, description: "One line or entry on this page shows every stated value"}
+      - {value: differs, result: fail, description: "A line for the same service (same date and code) shows at least one different value"}
+      - {value: not_on_page, result: fail, description: "No line on this page is for this service"}
+
+  # B-2, one call per bill. The input: {bill_text}. A question: {kind} {sum}
+  b2:
+    version: bill_total_shown@1-decision
+    input: |
+      Below is the text of a medical bill, extracted from the PDF, page by page. Amounts may be formatted differently ($12,450.00 and 12450 are the same).
+
+      {bill_text}
+    instructions: |
+      The reviewer's {kind} lines add up to ${sum}. Does this bill print a total {kind} amount? Check the labels in this order and pick the first that applies.
+    choices:
+      - {value: no_total, result: n/a, description: "The bill prints no total {kind} amount"}
+      - {value: matches, result: pass, description: "The bill prints a total {kind} amount equal to ${sum}"}
+      - {value: differs, result: fail, description: "The bill prints a total {kind} amount that is different"}
