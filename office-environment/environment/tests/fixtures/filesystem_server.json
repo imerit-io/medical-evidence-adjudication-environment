@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "transport": "stdio",
+      "command": "/app/mcp_servers/filesystem/.venv/bin/python",
+      "args": [
+        "main.py"
+      ],
+      "env": {
+        "APP_FS_ROOT": "/filesystem",
+        "SERVER_NAME": "filesystem_server",
+        "MCP_TRANSPORT": "stdio"
+      },
+      "cwd": "/app/mcp_servers/filesystem/mcp_servers/filesystem_server"
+    }
+  }
+}

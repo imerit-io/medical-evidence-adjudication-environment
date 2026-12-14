@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "anatomy": [
+    "head",
+    "face",
+    "jaw",
+    "neck",
+    "shoulder",
+    "arm",
+    "elbow",
+    "wrist",
+    "hand",
+    "chest",
+    "ribs",
+    "abdomen",
+    "mid back",
+    "low back",
+    "pelvis",
+    "hip",
+    "leg",
+    "knee",
+    "ankle",
+    "foot"
+  ],
+  "anatomy_aliases": {
+    "head": [
+      "head",
+      "skull",
+      "scalp"
+    ],
+    "face": [
+      "face",
+      "facial"
+    ],
+    "jaw": [
+      "jaw",
+      "tmj"
+    ],
+    "neck": [
+      "neck",
+      "cervical",
+      "cervical spine",
+      "c-spine",
+      "whiplash"
+    ],
+    "shoulder": [
+      "shoulder",
+      "shoulders",
+      "rotator cuff"
+    ],
+    "arm": [
+      "arm",
+      "arms",
+      "upper arm",
+      "forearm"
+    ],
+    "elbow": [
+      "elbow",
+      "elbows"
+    ],
+    "wrist": [
+      "wrist",
+      "wrists"
+    ],
+    "hand": [
+      "hand",
+      "hands",
+      "finger",
+      "fingers",
+      "thumb"
+    ],
+    "chest": [
+      "chest",
+      "sternum"
+    ],
+    "ribs": [
+      "rib",
+      "ribs"
+    ],
+    "abdomen": [
+      "abdomen",
+      "abdominal",
+      "stomach"
+    ],
+    "mid back": [
+      "mid back",
+      "middle back",
+      "upper back",
+      "thoracic",
+      "thoracic spine",
+      "t-spine"
+    ],
+    "low back": [
+      "low back",
+      "lower back",
+      "lumbar",
+      "lumbar spine",
+      "lumbosacral",
+      "l-spine"
+    ],
+    "pelvis": [
+      "pelvis",
+      "pelvic"
+    ],
+    "hip": [
+      "hip",
+      "hips"
+    ],
+    "leg": [
+      "leg",
+      "legs",
+      "thigh",
+      "shin"
+    ],
+    "knee": [
+      "knee",
+      "knees",
+      "meniscus",
+      "acl"
+    ],
+    "ankle": [
+      "ankle",
+      "ankles"
+    ],
+    "foot": [
+      "foot",
+      "feet",
+      "toe",
+      "toes",
+      "heel"
+    ]
+  },
+  "anatomy_groups": {
+    "back": [
+      "mid back",
+      "low back"
+    ],
+    "spine": [
+      "neck",
+      "mid back",
+      "low back"
+    ]
+  }
+}

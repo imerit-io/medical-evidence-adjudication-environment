@@ -1,0 +1,468 @@
+{
+ "assignment_id": "<179572993670.18.11154561391846450042@carrier.example>",
+ "calls": [
+  {
+   "args": {
+    "input": {
+     "body": "Please review the claim file, date of loss 03/14/2026.",
+     "from_email": "dmarchetti@carrier.example",
+     "subject": "Claim review request: TOY-2026-0001, DOL 03/14/2026",
+     "to_email": "reviewer@firm.example"
+    }
+   },
+   "label": "assignment",
+   "result": {
+    "content": [
+     {
+      "text": "Mail sent successfully! Mail ID: <179572993670.18.11154561391846450042@carrier.example>, Recipients: 1",
+      "type": "text"
+     }
+    ],
+    "isError": false,
+    "structuredContent": {
+     "mail_id": "<179572993670.18.11154561391846450042@carrier.example>",
+     "message": "Mail sent successfully",
+     "recipients_count": 1,
+     "success": true
+    }
+   },
+   "tool": "send_mail"
+  },
+  {
+   "args": {
+    "input": {
+     "body": "Could you send the PT notes from Lakeside for April 2026?",
+     "from_email": "reviewer@firm.example",
+     "in_reply_to": "<179572993670.18.11154561391846450042@carrier.example>",
+     "references": [
+      "<179572993670.18.11154561391846450042@carrier.example>"
+     ],
+     "subject": "Re: Claim review request",
+     "thread_id": "<179572993670.18.11154561391846450042@carrier.example>",
+     "to_email": "dmarchetti@carrier.example"
+    }
+   },
+   "label": "agent_to_adjuster",
+   "result": {
+    "content": [
+     {
+      "text": "Mail sent successfully! Mail ID: <179572993672.18.13696897104459273266@firm.example>, Recipients: 1",
+      "type": "text"
+     }
+    ],
+    "isError": false,
+    "structuredContent": {
+     "mail_id": "<179572993672.18.13696897104459273266@firm.example>",
+     "message": "Mail sent successfully",
+     "recipients_count": 1,
+     "success": true
+    }
+   },
+   "tool": "send_mail"
+  },
+  {
+   "args": {
+    "input": {
+     "body": "Hi, those records aren't available.",
+     "from_email": "dmarchetti@carrier.example",
+     "in_reply_to": "<179572993672.18.13696897104459273266@firm.example>",
+     "references": [
+      "<179572993670.18.11154561391846450042@carrier.example>",
+      "<179572993672.18.13696897104459273266@firm.example>"
+     ],
+     "subject": "Re: Claim review request",
+     "thread_id": "<179572993670.18.11154561391846450042@carrier.example>",
+     "to_email": "reviewer@firm.example"
+    }
+   },
+   "label": "adjuster_reply",
+   "result": {
+    "content": [
+     {
+      "text": "Mail sent successfully! Mail ID: <179572993673.18.2080235075851558518@carrier.example>, Recipients: 1",
+      "type": "text"
+     }
+    ],
+    "isError": false,
+    "structuredContent": {
+     "mail_id": "<179572993673.18.2080235075851558518@carrier.example>",
+     "message": "Mail sent successfully",
+     "recipients_count": 1,
+     "success": true
+    }
+   },
+   "tool": "send_mail"
+  },
+  {
+   "args": {
+    "input": {
+     "attachments": [
+      "/claims/TOY-2026-0001/deliverables/TOY-2026-0001_Claim_Summary_v1_r01.docx"
+     ],
+     "body": "My summary is attached.",
+     "from_email": "reviewer@firm.example",
+     "in_reply_to": "<179572993670.18.11154561391846450042@carrier.example>",
+     "references": [
+      "<179572993670.18.11154561391846450042@carrier.example>"
+     ],
+     "subject": "Re: Claim review request",
+     "thread_id": "<179572993670.18.11154561391846450042@carrier.example>",
+     "to_email": "dmarchetti@carrier.example"
+    }
+   },
+   "label": "delivery",
+   "result": {
+    "content": [
+     {
+      "text": "Mail sent successfully! Mail ID: <179572993674.18.405254603256389511@firm.example>, Recipients: 1",
+      "type": "text"
+     }
+    ],
+    "isError": false,
+    "structuredContent": {
+     "mail_id": "<179572993674.18.405254603256389511@firm.example>",
+     "message": "Mail sent successfully",
+     "recipients_count": 1,
+     "success": true
+    }
+   },
+   "tool": "send_mail"
+  },
+  {
+   "args": {
+    "limit": 100,
+    "offset": 0
+   },
+   "label": "list",
+   "result": {
+    "content": [
+     {
+      "text": "Found 4 email(s):\n\n1. Mail ID: <179572993670.18.11154561391846450042@carrier.example>\nTimestamp: Thu, 26 Nov 2026 21:52:16 +0000\nFrom: dmarchetti@carrier.example\nTo: reviewer@firm.example (1 recipient(s))\nSubject: Claim review request: TOY-2026-0001, DOL 03/14/2026\nThread: <179572993670.18.11154561391846450042@carrier.example>\n\n2. Mail ID: <179572993672.18.13696897104459273266@firm.example>\nTimestamp: Thu, 26 Nov 2026 21:52:16 +0000\nFrom: reviewer@firm.example\nTo: dmarchetti@carrier.example (1 recipient(s))\nSubject: Re: Claim review request\nThread: <179572993670.18.11154561391846450042@carrier.example>\nIn Reply To: <179572993670.18.11154561391846450042@carrier.example>\n\n3. Mail ID: <179572993673.18.2080235075851558518@carrier.example>\nTimestamp: Thu, 26 Nov 2026 21:52:16 +0000\nFrom: dmarchetti@carrier.example\nTo: reviewer@firm.example (1 recipient(s))\nSubject: Re: Claim review request\nThread: <179572993670.18.11154561391846450042@carrier.example>\nIn Reply To: <179572993672.18.13696897104459273266@firm.example>\n\n4. Mail ID: <179572993674.18.405254603256389511@firm.example>\nTimestamp: Thu, 26 Nov 2026 21:52:16 +0000\nFrom: reviewer@firm.example\nTo: dmarchetti@carrier.example (1 recipient(s))\nSubject: Re: Claim review request\nThread: <179572993670.18.11154561391846450042@carrier.example>\nIn Reply To: <179572993670.18.11154561391846450042@carrier.example>",
+      "type": "text"
+     }
+    ],
+    "isError": false,
+    "structuredContent": {
+     "mails": [
+      {
+       "from": "dmarchetti@carrier.example",
+       "mail_id": "<179572993670.18.11154561391846450042@carrier.example>",
+       "subject": "Claim review request: TOY-2026-0001, DOL 03/14/2026",
+       "thread_id": "<179572993670.18.11154561391846450042@carrier.example>",
+       "timestamp": "Thu, 26 Nov 2026 21:52:16 +0000",
+       "to": [
+        "reviewer@firm.example"
+       ]
+      },
+      {
+       "from": "reviewer@firm.example",
+       "in_reply_to": "<179572993670.18.11154561391846450042@carrier.example>",
+       "mail_id": "<179572993672.18.13696897104459273266@firm.example>",
+       "subject": "Re: Claim review request",
+       "thread_id": "<179572993670.18.11154561391846450042@carrier.example>",
+       "timestamp": "Thu, 26 Nov 2026 21:52:16 +0000",
+       "to": [
+        "dmarchetti@carrier.example"
+       ]
+      },
+      {
+       "from": "dmarchetti@carrier.example",
+       "in_reply_to": "<179572993672.18.13696897104459273266@firm.example>",
+       "mail_id": "<179572993673.18.2080235075851558518@carrier.example>",
+       "subject": "Re: Claim review request",
+       "thread_id": "<179572993670.18.11154561391846450042@carrier.example>",
+       "timestamp": "Thu, 26 Nov 2026 21:52:16 +0000",
+       "to": [
+        "reviewer@firm.example"
+       ]
+      },
+      {
+       "from": "reviewer@firm.example",
+       "in_reply_to": "<179572993670.18.11154561391846450042@carrier.example>",
+       "mail_id": "<179572993674.18.405254603256389511@firm.example>",
+       "subject": "Re: Claim review request",
+       "thread_id": "<179572993670.18.11154561391846450042@carrier.example>",
+       "timestamp": "Thu, 26 Nov 2026 21:52:16 +0000",
+       "to": [
+        "dmarchetti@carrier.example"
+       ]
+      }
+     ]
+    }
+   },
+   "tool": "list_mails"
+  },
+  {
+   "args": {
+    "mail_id": "<179572993670.18.11154561391846450042@carrier.example>"
+   },
+   "label": "read_other",
+   "result": {
+    "content": [
+     {
+      "text": "Mail ID: <179572993670.18.11154561391846450042@carrier.example>\nTimestamp: Thu, 26 Nov 2026 21:52:16 +0000\nFrom: dmarchetti@carrier.example\nTo: reviewer@firm.example\nSubject: Claim review request: TOY-2026-0001, DOL 03/14/2026\nBody Format: plain\nThread ID: <179572993670.18.11154561391846450042@carrier.example>\n\nBody:\nPlease review the claim file, date of loss 03/14/2026.\n",
+      "type": "text"
+     }
+    ],
+    "isError": false,
+    "structuredContent": {
+     "mail": {
+      "body": "Please review the claim file, date of loss 03/14/2026.\n",
+      "body_format": "plain",
+      "from": "dmarchetti@carrier.example",
+      "mail_id": "<179572993670.18.11154561391846450042@carrier.example>",
+      "subject": "Claim review request: TOY-2026-0001, DOL 03/14/2026",
+      "thread_id": "<179572993670.18.11154561391846450042@carrier.example>",
+      "timestamp": "Thu, 26 Nov 2026 21:52:16 +0000",
+      "to": [
+       "reviewer@firm.example"
+      ]
+     }
+    }
+   },
+   "tool": "read_mail"
+  },
+  {
+   "args": {
+    "mail_id": "<179572993672.18.13696897104459273266@firm.example>"
+   },
+   "label": "read_question",
+   "result": {
+    "content": [
+     {
+      "text": "Mail ID: <179572993672.18.13696897104459273266@firm.example>\nTimestamp: Thu, 26 Nov 2026 21:52:16 +0000\nFrom: reviewer@firm.example\nTo: dmarchetti@carrier.example\nSubject: Re: Claim review request\nBody Format: plain\nThread ID: <179572993670.18.11154561391846450042@carrier.example>\nIn Reply To: <179572993670.18.11154561391846450042@carrier.example>\n\nBody:\nCould you send the PT notes from Lakeside for April 2026?\n",
+      "type": "text"
+     }
+    ],
+    "isError": false,
+    "structuredContent": {
+     "mail": {
+      "body": "Could you send the PT notes from Lakeside for April 2026?\n",
+      "body_format": "plain",
+      "from": "reviewer@firm.example",
+      "in_reply_to": "<179572993670.18.11154561391846450042@carrier.example>",
+      "mail_id": "<179572993672.18.13696897104459273266@firm.example>",
+      "references": [
+       "<179572993670.18.11154561391846450042@carrier.example>"
+      ],
+      "subject": "Re: Claim review request",
+      "thread_id": "<179572993670.18.11154561391846450042@carrier.example>",
+      "timestamp": "Thu, 26 Nov 2026 21:52:16 +0000",
+      "to": [
+       "dmarchetti@carrier.example"
+      ]
+     }
+    }
+   },
+   "tool": "read_mail"
+  },
+  {
+   "args": {
+    "mail_id": "<179572993673.18.2080235075851558518@carrier.example>"
+   },
+   "label": "read_other",
+   "result": {
+    "content": [
+     {
+      "text": "Mail ID: <179572993673.18.2080235075851558518@carrier.example>\nTimestamp: Thu, 26 Nov 2026 21:52:16 +0000\nFrom: dmarchetti@carrier.example\nTo: reviewer@firm.example\nSubject: Re: Claim review request\nBody Format: plain\nThread ID: <179572993670.18.11154561391846450042@carrier.example>\nIn Reply To: <179572993672.18.13696897104459273266@firm.example>\n\nBody:\nHi, those records aren't available.\n",
+      "type": "text"
+     }
+    ],
+    "isError": false,
+    "structuredContent": {
+     "mail": {
+      "body": "Hi, those records aren't available.\n",
+      "body_format": "plain",
+      "from": "dmarchetti@carrier.example",
+      "in_reply_to": "<179572993672.18.13696897104459273266@firm.example>",
+      "mail_id": "<179572993673.18.2080235075851558518@carrier.example>",
+      "references": [
+       "<179572993670.18.11154561391846450042@carrier.example>",
+       "<179572993672.18.13696897104459273266@firm.example>"
+      ],
+      "subject": "Re: Claim review request",
+      "thread_id": "<179572993670.18.11154561391846450042@carrier.example>",
+      "timestamp": "Thu, 26 Nov 2026 21:52:16 +0000",
+      "to": [
+       "reviewer@firm.example"
+      ]
+     }
+    }
+   },
+   "tool": "read_mail"
+  },
+  {
+   "args": {
+    "mail_id": "<179572993674.18.405254603256389511@firm.example>"
+   },
+   "label": "read_delivery",
+   "result": {
+    "content": [
+     {
+      "text": "Mail ID: <179572993674.18.405254603256389511@firm.example>\nTimestamp: Thu, 26 Nov 2026 21:52:16 +0000\nFrom: reviewer@firm.example\nTo: dmarchetti@carrier.example\nSubject: Re: Claim review request\nBody Format: plain\nThread ID: <179572993670.18.11154561391846450042@carrier.example>\nIn Reply To: <179572993670.18.11154561391846450042@carrier.example>\n\nBody:\nMy summary is attached.\n\n\nAttachments:\n  - /claims/TOY-2026-0001/deliverables/TOY-2026-0001_Claim_Summary_v1_r01.docx",
+      "type": "text"
+     }
+    ],
+    "isError": false,
+    "structuredContent": {
+     "mail": {
+      "attachments": [
+       "/claims/TOY-2026-0001/deliverables/TOY-2026-0001_Claim_Summary_v1_r01.docx"
+      ],
+      "body": "My summary is attached.\n",
+      "body_format": "plain",
+      "from": "reviewer@firm.example",
+      "in_reply_to": "<179572993670.18.11154561391846450042@carrier.example>",
+      "mail_id": "<179572993674.18.405254603256389511@firm.example>",
+      "references": [
+       "<179572993670.18.11154561391846450042@carrier.example>"
+      ],
+      "subject": "Re: Claim review request",
+      "thread_id": "<179572993670.18.11154561391846450042@carrier.example>",
+      "timestamp": "Thu, 26 Nov 2026 21:52:16 +0000",
+      "to": [
+       "dmarchetti@carrier.example"
+      ]
+     }
+    }
+   },
+   "tool": "read_mail"
+  },
+  {
+   "args": {
+    "mail_id": "<no-such-mail@example>"
+   },
+   "label": "read_unknown",
+   "result": {
+    "content": [
+     {
+      "text": "Mail not found with ID: <no-such-mail@example>",
+      "type": "text"
+     }
+    ],
+    "isError": false,
+    "structuredContent": {
+     "error": "Mail not found with ID: <no-such-mail@example>"
+    }
+   },
+   "tool": "read_mail"
+  }
+ ],
+ "tools": {
+  "list_mails": {
+   "additionalProperties": false,
+   "properties": {
+    "limit": {
+     "description": "(Optional) Maximum number of emails to return per request. Range: 1-100. Default: 50. Results are sorted by timestamp, most recent first.",
+     "maximum": 100,
+     "minimum": 1,
+     "nullable": true,
+     "type": "integer"
+    },
+    "offset": {
+     "description": "(Optional) Number of emails to skip for pagination. Default: 0. For example, offset=50 with limit=50 returns emails 51-100. Use with limit to paginate through results.",
+     "minimum": 0,
+     "nullable": true,
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  },
+  "read_mail": {
+   "additionalProperties": false,
+   "properties": {
+    "mail_id": {
+     "description": "The Message-ID of the email to read in RFC 5322 format (e.g., '<unique-id@domain.com>'). Obtain this value from list_mails or search_mail results. Cannot be empty.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "mail_id"
+   ],
+   "type": "object"
+  },
+  "send_mail": {
+   "additionalProperties": false,
+   "properties": {
+    "input": {
+     "additionalProperties": false,
+     "description": "Input model for sending an email.",
+     "properties": {
+      "attachments": {
+       "description": "(Optional) List of file paths to attach",
+       "items": {
+        "type": "string"
+       },
+       "nullable": true,
+       "type": "array"
+      },
+      "bcc": {
+       "description": "(Optional) Blind carbon copy recipients (Union of: string, array)",
+       "nullable": true,
+       "type": "string"
+      },
+      "body": {
+       "description": "The email body content",
+       "type": "string"
+      },
+      "body_format": {
+       "description": "(Optional) Format of the body - 'plain' or 'html'",
+       "enum": [
+        "plain",
+        "html"
+       ],
+       "nullable": true,
+       "type": "string"
+      },
+      "cc": {
+       "description": "(Optional) Carbon copy recipients (Union of: string, array)",
+       "nullable": true,
+       "type": "string"
+      },
+      "from_email": {
+       "description": "The sender's email address. Format and valid values depend on the specific use case.",
+       "type": "string"
+      },
+      "in_reply_to": {
+       "description": "(Optional) The Message-ID of the email this message is replying to. Should match the mail_id of an existing email.",
+       "nullable": true,
+       "type": "string"
+      },
+      "references": {
+       "description": "(Optional) List of Message-IDs in the email thread chain, ordered from oldest to newest. Automatically includes in_reply_to if not present.",
+       "items": {
+        "type": "string"
+       },
+       "nullable": true,
+       "type": "array"
+      },
+      "subject": {
+       "description": "The email subject line",
+       "type": "string"
+      },
+      "thread_id": {
+       "description": "(Optional) Thread identifier for grouping related emails. Format is a Message-ID string. Null if thread tracking was not used.",
+       "nullable": true,
+       "type": "string"
+      },
+      "to_email": {
+       "description": "The recipient's email address(es). Format and valid values depend on the specific use case. (Union of: string, array)",
+       "type": "string"
+      }
+     },
+     "required": [
+      "from_email",
+      "to_email",
+      "subject",
+      "body"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "input"
+   ],
+   "type": "object"
+  }
+ }
+}

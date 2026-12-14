@@ -1,0 +1,21 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Python bytecode and cache
+__pycache__/
+pycache/
+*.py[cod]
+*$py.class
+
+# Case synth data
+case_synth/Data/*
+!case_synth/Data/.gitkeep
+
+.venv
+input/
+.DS_Store
+
+# run-eval.sh output
+results/

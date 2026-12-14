@@ -1,0 +1,45 @@
+[project]
+name = "workbench-run"
+version = "0.1.0"
+description = "Workbench episode runtime (specs 05, 07): the episode manifest, container, coordinator, integrity"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "workbench-client",
+    "fastmcp==3.2.0",  # as the office environment's agent runner pins it: one MCP client version on the host (R11-4)
+    "httpx>=0.28.1",
+    "jsonschema>=4.23",
+    "mcp==1.30.0",
+    "pyyaml>=6.0.2",
+]
+
+[tool.uv.sources]
+workbench-client = { path = "../client", editable = true }
+
+[project.scripts]
+run-episode = "run.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.14.5",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+run = ["data/*.json", "data/*.yaml", "data/*.md"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint.isort]
+known-first-party = ["run"]

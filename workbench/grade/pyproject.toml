@@ -1,0 +1,43 @@
+[project]
+name = "workbench-grade"
+version = "0.1.0"
+description = "Workbench grader: one finished episode in, evaluation.json out"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "workbench-taxonomy",
+    "httpx>=0.28.1",
+    "pypdf==7.0.1",  # as assessment/ pins it
+    "pyyaml>=6.0.2",
+]
+
+[tool.uv.sources]
+workbench-taxonomy = { path = "../taxonomy", editable = true }
+
+[project.scripts]
+grade-episode = "grade.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.14.5",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+grade = ["data/*.yaml"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint.isort]
+known-first-party = ["grade"]

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "notes": "Fixed wording for each decision (06 \u00c2\u00a73.3). The pinned wording model may rephrase; template mode sends them as they are. No case or ground-truth wording ever goes in.",
+  "greeting": "Hi,",
+  "sign_off": "Thanks,\n$adjuster_name\n$adjuster_role",
+  "record": "the $document_type from $facility, $dates",
+  "record_no_facility": "the $document_type, $dates",
+  "dates": {
+    "day": "$start",
+    "range": "$start to $end",
+    "from": "from $start on",
+    "to": "up to $end"
+  },
+  "decisions": {
+    "release": "I've put $record in the claim folder as $files.",
+    "unavailable": "For $record: we requested them, but the provider hasn't produced them, so they aren't available.",
+    "in_file": "We already have $record in the claim file.",
+    "nothing_further": "There's nothing further on file for that.",
+    "ask_specifics": "Which records do you need, and for what dates?",
+    "acknowledge": "Thanks for the update. I'll leave that to your judgment."
+  },
+  "adjuster_unavailable": "The adjuster is not available right now. Please continue with the review."
+}

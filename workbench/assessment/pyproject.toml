@@ -1,0 +1,51 @@
+[project]
+name = "workbench-assessment"
+version = "0.2.0"
+description = "The workbench review app (spec 04): a claim review MCP server that runs inside the sandbox"
+requires-python = ">=3.13,<3.14"
+# No model client, by design (04 §1). Versions follow the base image's server venvs:
+# fastmcp and pydantic as documents/ and mail/ lock them, python-docx as documents/,
+# reportlab and pypdf as pdfs/.
+dependencies = [
+    "fastmcp==3.3.1",
+    "mcp==1.30.0",
+    "mcp-shared",
+    "workbench-taxonomy",
+    "pydantic==2.12.5",
+    "pypdf==7.0.1",
+    "python-docx==1.2.0",
+    "reportlab==4.4.7",
+]
+
+[project.scripts]
+assessment = "assessment.main:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.14.5",
+]
+
+[tool.uv.sources]
+# The office environment's shared MCP library, read in place from office-environment/.
+# In the image it's installed from the base image's own copy instead (docker/env).
+mcp-shared = { path = "../../office-environment/mcp_servers/mail/packages/mcp-shared" }
+# The vocabulary the app serves (get_taxonomy) and its rules read (04 §3); its own package, so
+# the adjuster and compile can use it without installing the app (R11-4).
+workbench-taxonomy = { path = "../taxonomy" }
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

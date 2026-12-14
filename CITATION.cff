@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "iMerit Asset Pack - Insurance Personal Injury"
+abstract: >-
+  A harness for running AI agents on realistic office work, and a
+  claim-review benchmark built on it. Each case is a bodily-injury claim
+  file: the agent works the claim in a sandboxed office, reading the medical
+  records, asking a simulated adjuster for anything missing, filling in the
+  review app and delivering its review. Every run saves the agent's full
+  trajectory and the state of the world before and after, ready for
+  evaluation.
+authors:
+  - name: "EXL Service Holdings, Inc."
+version: 0.1.0
+license: Apache-2.0
+keywords:
+  - AI agents
+  - agent evaluation
+  - benchmark
+  - reinforcement learning
+  - Model Context Protocol
+  - insurance claims

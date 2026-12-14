@@ -1,0 +1,38 @@
+[project]
+name = "workbench-client"
+version = "0.1.0"
+description = "Workbench simulated adjuster (spec 06): matcher vocabulary, reply templates, decisions"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "workbench-taxonomy",
+    "litellm==1.111.1",
+]
+
+[tool.uv.sources]
+workbench-taxonomy = { path = "../taxonomy", editable = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.14.5",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+client = ["data/*.json", "data/*.jsonl", "prompts/*.md"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint.isort]
+known-first-party = ["taxonomy", "client"]

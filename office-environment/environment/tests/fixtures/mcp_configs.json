@@ -1,0 +1,137 @@
+{
+  "mcpServers": {
+    "chat": {
+      "cwd": "/app/mcp_servers/chat/mcp_servers/chat_server",
+      "env": {
+        "HAS_STATE": "true",
+        "APP_FS_ROOT": "/filesystem",
+        "SERVER_NAME": "chat_server",
+        "STATE_LOCATION": "/.apps_data/chat",
+        "MCP_TRANSPORT": "stdio"
+      },
+      "url": null,
+      "args": [
+        "main.py"
+      ],
+      "auth": null,
+      "command": "/app/mcp_servers/chat/.venv/bin/python",
+      "headers": null,
+      "transport": "stdio"
+    },
+    "code_execution": {
+      "cwd": "/app/mcp_servers/code/mcp_servers/code_execution_server",
+      "env": {
+        "APP_FS_ROOT": "/filesystem",
+        "SERVER_NAME": "code_execution_server",
+        "USE_INDIVIDUAL_TOOLS": "true",
+        "MCP_TRANSPORT": "stdio"
+      },
+      "url": null,
+      "args": [
+        "main.py"
+      ],
+      "auth": null,
+      "command": "/app/mcp_servers/code/.venv/bin/python",
+      "headers": null,
+      "transport": "stdio"
+    },
+    "spreadsheets": {
+      "cwd": "/app/mcp_servers/spreadsheets/mcp_servers/sheets_server",
+      "env": {
+        "APP_FS_ROOT": "/filesystem",
+        "SERVER_NAME": "sheets_server",
+        "MCP_TRANSPORT": "stdio"
+      },
+      "url": null,
+      "args": [
+        "main.py"
+      ],
+      "auth": null,
+      "command": "/app/mcp_servers/spreadsheets/.venv/bin/python",
+      "headers": null,
+      "transport": "stdio"
+    },
+    "filesystem": {
+      "cwd": "/app/mcp_servers/filesystem/mcp_servers/filesystem_server",
+      "env": {
+        "APP_FS_ROOT": "/filesystem",
+        "SERVER_NAME": "filesystem_server",
+        "MCP_TRANSPORT": "stdio"
+      },
+      "url": null,
+      "args": [
+        "main.py"
+      ],
+      "auth": null,
+      "command": "/app/mcp_servers/filesystem/.venv/bin/python",
+      "headers": null,
+      "transport": "stdio"
+    },
+    "mail": {
+      "cwd": "/app/mcp_servers/mail/mcp_servers/mail_server",
+      "env": {
+        "HAS_STATE": "true",
+        "APP_FS_ROOT": "/filesystem",
+        "SERVER_NAME": "mail_server",
+        "STATE_LOCATION": "/.apps_data/mail",
+        "MCP_TRANSPORT": "stdio"
+      },
+      "url": null,
+      "args": [
+        "main.py"
+      ],
+      "auth": null,
+      "command": "/app/mcp_servers/mail/.venv/bin/python",
+      "headers": null,
+      "transport": "stdio"
+    },
+    "pdfs": {
+      "cwd": "/app/mcp_servers/pdfs/mcp_servers/pdf_server",
+      "env": {
+        "APP_FS_ROOT": "/filesystem",
+        "SERVER_NAME": "pdf_server",
+        "MCP_TRANSPORT": "stdio"
+      },
+      "url": null,
+      "args": [
+        "main.py"
+      ],
+      "auth": null,
+      "command": "/app/mcp_servers/pdfs/.venv/bin/python",
+      "headers": null,
+      "transport": "stdio"
+    },
+    "presentations": {
+      "cwd": "/app/mcp_servers/presentations/mcp_servers/slides_server",
+      "env": {
+        "APP_FS_ROOT": "/filesystem",
+        "SERVER_NAME": "slides_server",
+        "MCP_TRANSPORT": "stdio"
+      },
+      "url": null,
+      "args": [
+        "main.py"
+      ],
+      "auth": null,
+      "command": "/app/mcp_servers/presentations/.venv/bin/python",
+      "headers": null,
+      "transport": "stdio"
+    },
+    "documents": {
+      "cwd": "/app/mcp_servers/documents/mcp_servers/docs_server",
+      "env": {
+        "APP_FS_ROOT": "/filesystem",
+        "SERVER_NAME": "docs_server",
+        "MCP_TRANSPORT": "stdio"
+      },
+      "url": null,
+      "args": [
+        "main.py"
+      ],
+      "auth": null,
+      "command": "/app/mcp_servers/documents/.venv/bin/python",
+      "headers": null,
+      "transport": "stdio"
+    }
+  }
+}

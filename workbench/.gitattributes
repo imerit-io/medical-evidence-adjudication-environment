@@ -1,0 +1,4 @@
+# Pinned by hash (03 §2.1, 05 §1): the same bytes on every platform.
+data/guidance/*.md text eol=lf
+data/reference/*.md text eol=lf
+run/src/run/data/*.md text eol=lf

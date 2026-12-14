@@ -1,0 +1,9 @@
+{
+  "agent_config_id": "react_toolbelt_agent",
+  "agent_name": "React Toolbelt Agent",
+  "agent_config_values": {
+    "max_steps": 50,
+    "wall_clock_timeout_sec": 3600,
+    "scratchpad": true
+  }
+}

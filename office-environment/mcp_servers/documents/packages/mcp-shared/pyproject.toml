@@ -1,0 +1,81 @@
+[project]
+name = "mcp-shared"
+version = "3.5.0"
+description = "Shared framework for building MCP servers"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastmcp>=3.2.0",
+    "loguru",
+    "asyncer",
+    "pydantic>=2.0",
+    "click>=8.0.0",
+    "jinja2>=3.0.0",
+    "pyyaml>=6.0",
+    "titlecase>=2.4",
+    "ruamel-yaml>=0.19.1",
+    # Merged from sub-packages:
+    "httpx>=0.27.0",
+    "pandas>=2.0.0",
+    "polars>=1.41",
+    "sqlalchemy[asyncio]>=2.0.0",
+    "aiosqlite>=0.19.0",
+    "python-dotenv>=1.0.0",
+    "lxml>=5.0.0",
+    "requests>=2.28.0",
+    "jsonpath-ng>=1.5.0",
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.6.0",
+    "basedpyright>=1.29.0",
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-httpx>=0.21.0",
+    "respx>=0.20.0",
+    "responses>=0.25.0",
+    "pre-commit>=3.0.0",
+    "aiomysql>=0.2.0",
+]
+database = [
+    "sqlalchemy[asyncio]>=2.0",
+    "alembic>=1.13.0",
+    "aiosqlite>=0.19.0",
+    "greenlet>=3.0",
+    "pandas>=2.0.0",
+]
+rest = [
+    "fastapi>=0.121.2",
+    "uvicorn>=0.38.0",
+]
+
+[build-system]
+requires = ["setuptools>=62.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["packages/mcp_actor", "packages/mcp_schema"]
+include = ["mcp_actor*", "mcp_schema*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["templates"]
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "I", "N", "UP"]
+fixable = ["ALL"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+
+[tool.pytest.ini_options]
+python_files = ["test_*.py", "*_test.py"]
+asyncio_mode = "auto"
+# importlib mode keeps sibling sub-packages from shadowing each other.
+addopts = ["--import-mode=importlib"]

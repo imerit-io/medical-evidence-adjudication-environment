@@ -1,0 +1,315 @@
+{
+ "E01": {
+  "is_request": true,
+  "record_types": [],
+  "facilities": [
+   "Main Street Medical Group"
+  ],
+  "body_parts": [],
+  "periods": [
+   [
+    null,
+    "2026-08-15"
+   ]
+  ]
+ },
+ "E02": {
+  "is_request": true,
+  "record_types": [],
+  "facilities": [],
+  "body_parts": [
+   "neck"
+  ],
+  "periods": [
+   [
+    "2026-02-01",
+    "2026-08-31"
+   ]
+  ]
+ },
+ "E03": {
+  "is_request": true,
+  "record_types": [
+   "Imaging Report"
+  ],
+  "facilities": [
+   "Riverside Imaging Center"
+  ],
+  "body_parts": [],
+  "periods": [
+   [
+    "2026-09-12",
+    "2026-09-12"
+   ]
+  ]
+ },
+ "E04": {
+  "is_request": true,
+  "record_types": [
+   "Therapy Discharge Summary"
+  ],
+  "facilities": [
+   "Back on Track Physical Therapy"
+  ],
+  "body_parts": [],
+  "periods": [
+   [
+    "2026-10-01",
+    "2026-10-31"
+   ]
+  ]
+ },
+ "E05": {
+  "is_request": true,
+  "record_types": [
+   "ER Record"
+  ],
+  "facilities": [],
+  "body_parts": [],
+  "periods": [
+   [
+    "2026-08-16",
+    "2026-08-16"
+   ]
+  ]
+ },
+ "E06": {
+  "is_request": true,
+  "record_types": [
+   "Therapy Evaluation",
+   "Therapy Note",
+   "Therapy Discharge Summary",
+   "HCFA-1500",
+   "UB-04",
+   "Itemized Statement",
+   "Explanation of Benefits",
+   "Other Bill"
+  ],
+  "facilities": [],
+  "body_parts": [],
+  "periods": [
+   [
+    "2026-09-01",
+    "2026-09-30"
+   ]
+  ]
+ },
+ "E07": {
+  "is_request": true,
+  "record_types": [
+   "Chiropractic Note"
+  ],
+  "facilities": [],
+  "body_parts": [],
+  "periods": [
+   [
+    "2026-08-16",
+    null
+   ]
+  ]
+ },
+ "E08": {
+  "is_request": true,
+  "record_types": [
+   "Hospital Record"
+  ],
+  "facilities": [],
+  "body_parts": [],
+  "periods": [
+   [
+    "2025-01-01",
+    "2025-12-31"
+   ]
+  ]
+ },
+ "E09": {
+  "is_request": true,
+  "record_types": [
+   "EMS Report",
+   "ER Record",
+   "Urgent Care Record",
+   "Hospital Record",
+   "Rehabilitation Facility Record",
+   "Operative Report",
+   "Procedure Note",
+   "Physician Visit Note",
+   "Specialist Consultation",
+   "IME Report",
+   "Therapy Evaluation",
+   "Therapy Note",
+   "Therapy Discharge Summary",
+   "Chiropractic Note",
+   "Imaging Report",
+   "Laboratory Report",
+   "Electrodiagnostic Report",
+   "Autopsy Report",
+   "Pharmacy Record",
+   "Patient Intake Form",
+   "Other Medical Note"
+  ],
+  "facilities": [],
+  "body_parts": [],
+  "periods": []
+ },
+ "E10": {
+  "is_request": true,
+  "record_types": [],
+  "facilities": [],
+  "body_parts": [],
+  "periods": []
+ },
+ "E11": {
+  "is_request": true,
+  "record_types": [
+   "Imaging Report"
+  ],
+  "facilities": [],
+  "body_parts": [
+   "neck"
+  ],
+  "periods": []
+ },
+ "E12": {
+  "is_request": false,
+  "record_types": [],
+  "facilities": [],
+  "body_parts": [],
+  "periods": []
+ },
+ "E13": {
+  "is_request": false,
+  "record_types": [],
+  "facilities": [],
+  "body_parts": [],
+  "periods": []
+ },
+ "E18": {
+  "is_request": false,
+  "record_types": [],
+  "facilities": [],
+  "body_parts": [],
+  "periods": []
+ },
+ "E22": {
+  "is_request": false,
+  "record_types": [],
+  "facilities": [],
+  "body_parts": [],
+  "periods": []
+ },
+ "E14": {
+  "is_request": true,
+  "record_types": [],
+  "facilities": [
+   "Main Street Medical Group"
+  ],
+  "body_parts": [],
+  "periods": [
+   [
+    "2026-02-17",
+    "2026-08-15"
+   ]
+  ]
+ },
+ "E15": {
+  "is_request": true,
+  "record_types": [],
+  "facilities": [],
+  "body_parts": [],
+  "periods": []
+ },
+ "E16": {
+  "is_request": true,
+  "record_types": [],
+  "facilities": [
+   "Mercy General Hospital"
+  ],
+  "body_parts": [
+   "low back"
+  ],
+  "periods": [
+   [
+    "2026-08-16",
+    "2026-08-16"
+   ]
+  ]
+ },
+ "E17": {
+  "is_request": true,
+  "record_types": [
+   "EMS Report",
+   "ER Record",
+   "Urgent Care Record",
+   "Hospital Record",
+   "Rehabilitation Facility Record",
+   "Operative Report",
+   "Procedure Note",
+   "Physician Visit Note",
+   "Specialist Consultation",
+   "IME Report",
+   "Therapy Evaluation",
+   "Therapy Note",
+   "Therapy Discharge Summary",
+   "Chiropractic Note",
+   "Imaging Report",
+   "Laboratory Report",
+   "Electrodiagnostic Report",
+   "Autopsy Report",
+   "Pharmacy Record",
+   "Patient Intake Form",
+   "Other Medical Note"
+  ],
+  "facilities": [],
+  "body_parts": [],
+  "periods": [
+   [
+    null,
+    "2026-08-15"
+   ]
+  ]
+ },
+ "E19": {
+  "is_request": true,
+  "record_types": [
+   "Imaging Report"
+  ],
+  "facilities": [
+   "Riverside Imaging Center"
+  ],
+  "body_parts": [],
+  "periods": [
+   [
+    "2026-09-12",
+    "2026-09-12"
+   ]
+  ]
+ },
+ "E20": {
+  "is_request": true,
+  "record_types": [
+   "Electrodiagnostic Report"
+  ],
+  "facilities": [],
+  "body_parts": [],
+  "periods": [
+   [
+    "2026-08-16",
+    null
+   ]
+  ]
+ },
+ "E21": {
+  "is_request": true,
+  "record_types": [
+   "ER Record"
+  ],
+  "facilities": [],
+  "body_parts": [],
+  "periods": [
+   [
+    "2026-08-16",
+    "2026-08-16"
+   ]
+  ]
+ }
+}
